@@ -1,0 +1,22 @@
+const express = require("express");
+
+const app = express();
+
+app.use(express.json());
+
+app.get("/", (req, res) => {
+    res.send("Hello from my Node.js application!");
+});
+
+app.get("/users", (req, res) => {
+    res.json([
+        { id: 1, name: "Gayi" },
+        { id: 2, name: "Greeshu" }
+    ]);
+});
+
+const PORT = 3000;
+
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
