@@ -5,7 +5,7 @@ const app = express();
 app.use(express.json());
 
 app.get("/", (req, res) => {
-    res.send("Hello from my Node.js application!");
+    res.send("Hello from my Node.js application.....!");
 });
 
 app.get("/users", (req, res) => {
