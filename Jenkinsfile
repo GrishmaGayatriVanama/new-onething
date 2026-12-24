@@ -9,14 +9,11 @@ pipeline {
             }
         }
 
-        stage('Build') {
+        stage('Install Dependencies') {
             steps {
                 bat '''
-                    echo Checking Node.js version
-                    node --version
-
-                    echo Checking npm version
-                    npm --version
+                    echo Installing Node.js dependencies
+                    npm install
                 '''
             }
         }
