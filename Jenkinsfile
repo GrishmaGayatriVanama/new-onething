@@ -1,20 +1,24 @@
 pipeline {
     agent any
 
-    environment {
-        APP_NAME = 'my-node-app'
-        APP_PORT = '3000'
-    }
-
     stages {
-        stage('Check Environment') {
+        stage('Use Jenkins Credential') {
             steps {
-                bat '''
-                    echo Application Name: %APP_NAME%
-                    echo Application Port: %APP_PORT%
-                    echo Checking Node.js
-                    node --version
-                '''
+                withCredentials([
+                    string(
+                        credentialsId: 'db-password',
+                        variable: 'DB_PASSWORD'
+                    )
+                ]) {
+                    bat '''
+                        if defined DB_PASSWORD (
+                            echo Database credential is available
+                        ) else (
+                            echo Credential is missing
+                            exit /b 1
+                        )
+                    '''
+                }
             }
         }
     }
