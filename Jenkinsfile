@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -10,7 +11,13 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Building my Node.js application'
+                bat '''
+                    echo Checking Node.js version
+                    node --version
+
+                    echo Checking npm version
+                    npm --version
+                '''
             }
         }
 
