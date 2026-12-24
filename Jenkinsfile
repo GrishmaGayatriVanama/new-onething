@@ -1,26 +1,20 @@
-
 pipeline {
     agent any
 
-    stages {
-        stage('Hello') {
-            steps {
-                echo 'Hello from Jenkins Pipeline!'
-            }
-        }
+    environment {
+        APP_NAME = 'my-node-app'
+        APP_PORT = '3000'
+    }
 
-        stage('Install Dependencies') {
+    stages {
+        stage('Check Environment') {
             steps {
                 bat '''
-                    echo Installing Node.js dependencies
-                    npm install
+                    echo Application Name: %APP_NAME%
+                    echo Application Port: %APP_PORT%
+                    echo Checking Node.js
+                    node --version
                 '''
-            }
-        }
-
-        stage('Test') {
-            steps {
-                echo 'Testing my Node.js application'
             }
         }
     }
