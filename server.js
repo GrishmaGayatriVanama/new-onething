@@ -5,7 +5,7 @@ const app = express();
 app.use(express.json());
 
 app.get("/", (req, res) => {
-    res.send("Hello from my Node.js application.....!");
+    res.send("Poll SCM automatically triggered my Jenki build!");
 });
 
 app.get("/users", (req, res) => {
